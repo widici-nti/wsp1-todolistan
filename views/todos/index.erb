@@ -3,13 +3,20 @@
 <ul>
   <% @todos.each do |todo| %>
     <li>
+
       <a href="/todos/<%= todo["id"] %>">
-        <%= todo["name"] %>
+        <% if todo["completed"] == 1%>         
+          <s><%= todo["name"] %></s>
+        <% else %>
+          <%= todo["name"] %>
+        <% end %>
       </a>
 
-      <form action="/todos/<%= todo["id"] %>/update">
-        <input type="submit" value="Färdig">
-      </form>
+      <% if todo["completed"] == 0 %>
+        <form action="/todos/<%= todo["id"] %>/delete" method="post">
+          <input type="submit" value="Färdig">
+        </form>
+      <% end %>
     </li>
   <% end %>
 </ul>

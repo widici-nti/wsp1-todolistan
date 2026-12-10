@@ -39,10 +39,14 @@ class App < Sinatra::Base
     erb(:'todos/show')
   end
 
+  post '/todos/:id/delete' do |id|
+    db.execute('UPDATE todos SET completed=1 WHERE id=?', id)
+    redirect(:'/todos')
+  end
+
   post '/todos' do
     values = params.values
     values.append(0)
-    ap values
 
     db.execute('INSERT INTO todos (name, desc, completed) VALUES (?, ?, ?)', values)
     redirect(:'/todos') 
