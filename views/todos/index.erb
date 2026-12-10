@@ -12,6 +12,10 @@
         <% end %>
       </a>
 
+      <form action="/todos/<%= todo["id"] %>/edit" method="post">
+        <input type="submit" value="Redigera">
+      </form>
+
       <% if todo["completed"] == 0 %>
         <form action="/todos/<%= todo["id"] %>/delete" method="post">
           <input type="submit" value="Färdig">
