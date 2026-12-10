@@ -8,5 +8,11 @@
   <i>Färdig: </i> <%= @todo['completed'] == 0 ? 'nej' : 'ja' %>
 </p>
 
-<% # add tags here %>
-
+<p>
+  <i>Taggar: </i>
+  <ul>
+    <% @tags.each do |tag| %>
+      <li><a href="/tags/<%= tag["id"] %>"><%= tag["name"] %></a></li>
+    <% end %>
+  </ul>
+</p>

@@ -21,6 +21,14 @@ class App < Sinatra::Base
     db.execute('SELECT * FROM todos')
   end
 
+  def tags(todo_id)
+    db.execute('
+      SELECT tags.*
+      FROM rel
+      INNER JOIN tags ON tags.id = rel.tag_id
+      WHERE todo_id=?', todo_id)
+  end
+
   get '/' do
     redirect(:'/todos')
   end
@@ -36,6 +44,8 @@ class App < Sinatra::Base
 
   get '/todos/:id' do |id|
     @todo = todo id
+    @tags = tags id
+    ap @tags
     erb(:'todos/show')
   end
 
