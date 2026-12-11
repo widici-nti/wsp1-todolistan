@@ -17,16 +17,28 @@ class App < Sinatra::Base
     db.execute('SELECT * FROM todos WHERE id=?', id).first
   end
 
+  def tag(id)
+    db.execute('SELECT * FROM tags WHERE id=?', id).first
+  end
+
   def todos
     db.execute('SELECT * FROM todos')
   end
 
-  def tags(todo_id)
+  def tags_from_todo(todo_id)
     db.execute('
       SELECT tags.*
       FROM rel
       INNER JOIN tags ON tags.id = rel.tag_id
       WHERE todo_id=?', todo_id)
+  end
+
+  def todos_from_tag(tag_id)
+    db.execute('
+      SELECT todos.*
+      FROM rel
+      INNER JOIN todos ON todos.id = rel.todo_id
+      WHERE tag_id=?', tag_id)
   end
 
   get '/' do
@@ -49,9 +61,14 @@ class App < Sinatra::Base
 
   get '/todos/:id' do |id|
     @todo = todo id
-    @tags = tags id
-    ap @tags
+    @tags = tags_from_todo id
     erb(:'todos/show')
+  end
+
+  get '/tags/:id' do |id|  
+    @tag = tag id
+    @todos = todos_from_tag id
+    erb(:'tags/show')
   end
 
   post '/todos/:id/update' do

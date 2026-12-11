@@ -1,0 +1,14 @@
+<h2>Mer information om <%= @tag['name'] %></h2>
+
+<p>
+  <i>Beskrivning: </i> <%= @tag['desc'] %>
+</p>
+
+<p>
+  <i>Todos: </i>
+  <ul>
+    <% @todos.each do |todo| %>
+      <li><a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a></li>
+    <% end %>
+  </ul>
+</p>
