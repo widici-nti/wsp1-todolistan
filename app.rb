@@ -25,6 +25,10 @@ class App < Sinatra::Base
     db.execute('SELECT * FROM todos')
   end
 
+  def tags
+    db.execute('SELECT * FROM tags')
+  end
+
   def tags_from_todo(todo_id)
     db.execute('
       SELECT tags.*
@@ -45,9 +49,14 @@ class App < Sinatra::Base
     redirect(:'/todos')
   end
 
-  get '/todos' do
+  get '/todos/' do
     @todos = todos
     erb(:'todos/index')
+  end
+  
+  get '/tags/' do
+    @tags = tags
+    erb(:'tags/index')
   end
 
   get '/todos/new' do

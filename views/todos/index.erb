@@ -3,7 +3,6 @@
 <ul>
   <% @todos.each do |todo| %>
     <li>
-
       <a href="/todos/<%= todo["id"] %>">
         <% if todo["completed"] == 1%>         
           <s><%= todo["name"] %></s>
