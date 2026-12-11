@@ -42,16 +42,16 @@ class App < Sinatra::Base
     erb(:'todos/new')
   end
 
+  get '/todos/:id/edit' do |id|
+    @todo = todo id
+    erb(:'todos/edit')
+  end
+
   get '/todos/:id' do |id|
     @todo = todo id
     @tags = tags id
     ap @tags
     erb(:'todos/show')
-  end
-
-  get '/todos/:id/edit' do |id|
-    @todo = todo id
-    erb(:'todos/edit')
   end
 
   post '/todos/:id/update' do
